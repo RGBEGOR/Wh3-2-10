@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>США:появление нового лидера</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:24px; margin:0; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+    p{ font-size:18px; color:var(--text); }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+
+    .image-container{ text-align:center; margin:20px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+
+    .fade-in{ animation:fadeIn 2s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    /* ===== Выделение целого предложения (hover-подсказка) ===== */
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+
+    /* Popover (одно на весь сайт) */
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(380px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{
+      display:block;
+      opacity:1;
+      transform: translateY(0);
+    }
+    .term-popover .t-title{
+      font-weight:800;
+      color:#fff;
+      font-size:15px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .term-popover .t-badge{
+      font-size:12px;
+      color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px;
+      border-radius:999px;
+      background:rgba(212,175,55,.08);
+      white-space:nowrap;
+    }
+    .term-popover .t-desc{
+      margin:0;
+      font-size:14px;
+      line-height:1.35;
+      color:rgba(234,240,248,.92);
+    }
+    .term-popover .t-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:8px;
+    }
+
+    /* ===== Компактный мини-таймлайн ===== */
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 84px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+    .mini-timeline .tl-year{
+      font-weight:800;
+      color:#fff;
+      font-size:14px;
+      letter-spacing:.3px;
+      opacity:.95;
+    }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      margin-top:3px;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+      position:relative;
+    }
+    .mini-timeline .tl-dot::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:12px;
+      transform:translateX(-50%);
+      width:2px;
+      height:calc(100% + 12px);
+      background:linear-gradient(to bottom, rgba(212,175,55,.55), rgba(212,175,55,0));
+      opacity:.7;
+    }
+    .mini-timeline .tl-row:last-child .tl-dot::after{ display:none; }
+    .mini-timeline .tl-text{
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    footer{
+      position:relative;
+      padding:14px 14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{
+      text-align:center;
+      font-size:14px;
+      color:rgba(234,240,248,.92);
+    }
+
+    @media (max-width: 740px){
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 76px 14px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>2.2 США: появление нового лидера</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>США после Второй мировой войны</h2>
+      <p>
+        В период после Второй мировой войны для развития США сложились очень благоприятные условия.
+        Война стимулировала быстрое развитие американской экономики.
+      </p>
+      <p>
+        <span class="mark" data-title="Запомни">
+          За годы войны производственные мощности США удвоились, экспорт вырос в пять раз, а валовой национальный продукт — в два раза.
+        </span>
+      </p>
+      <p>
+        Таким образом, США стали самым могущественным государством как в экономическом, так и в военном отношении — новым мировым лидером.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="Экономический подъём США" title="Экономический подъём США">
+        <div class="caption">Рост благосостояния США 1950 годы</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Эйзенхауэр: курс республиканцев</h2>
+      <p>
+        На выборах <span class="mark" data-title="Дата">1952</span> года победила партия республиканцев.
+        Президентом США был избран генерал Дуайт Эйзенхауэр — герой Второй мировой войны,
+        командующий войсками США в Европе.
+      </p>
+      <p>
+        Будучи реалистом в политике, Эйзенхауэр быстро осознал необходимость повышения роли государства
+        в экономике и социальной сфере. Его администрация с небольшими изменениями продолжила политику
+        предшественников-демократов.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Дуайт Эйзенхауэр" title="Дуайт Эйзенхауэр">
+        <div class="caption">Президент США Дуайт Эйзенхауэр</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Кеннеди и «Новые рубежи»</h2>
+      <p>
+        Победа кандидата от Демократической партии Джона Кеннеди на выборах <span class="mark" data-title="Дата">1960</span> года
+        стала важным событием в послевоенной истории США.
+      </p>
+      <p>
+        В рамках программы реформ <span class="mark" data-title="Программа">«Новые рубежи»</span> были реализованы меры по стабилизации экономики
+        и расширению программы социальной помощи.
+      </p>
+      <p>
+        <span class="mark" data-title="Дата">
+          22 ноября 1963 года Джон Кеннеди был убит в Далласе (штат Техас) во время предвыборной кампании.
+        </span>
+        Эта трагедия стала потрясением для многих людей в США и во всём мире.
+      </p>
+      <p>
+        По результатам выборов <span class="mark" data-title="Дата">1964</span> года пост президента США занял Линдон Джонсон.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Джон Кеннеди" title="Джон Кеннеди">
+        <div class="caption">Джон Кеннеди</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Движение за гражданские права</h2>
+      <p>
+        1960-е годы ознаменовались всплеском массовых протестных движений в США.
+        Основной причиной было сохранение дискриминации афроамериканцев в различных сферах общественной и политической жизни.
+      </p>
+      <p>
+        В середине 1960-х годов в афроамериканском движении появилась группа, выбравшая путь применения силы в борьбе за права.
+      </p>
+      <p>
+        <span class="mark" data-title="Дата">
+          4 апреля 1968 года в Мемфисе был убит лидер движения за гражданское равенство, лауреат Нобелевской премии мира Мартин Лютер Кинг.
+        </span>
+        Его похороны переросли в акцию протеста против насилия в отношении афроамериканского населения.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Мартин Лютер Кинг" title="Мартин Лютер Кинг">
+        <div class="caption">Мартин Лютер Кинг</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>От Никсона к Рейгану</h2>
+      <p>
+        В условиях общественной напряжённости на выборах <span class="mark" data-title="Дата">1968</span> года
+        президентом США был избран республиканец Ричард Никсон. С его приходом началась новая эпоха республиканцев.
+      </p>
+      <p>
+        В <span class="mark" data-title="Дата">1971</span> году для преодоления экономического кризиса Никсон провозгласил
+        «новую экономическую политику».
+      </p>
+      <p>
+        В <span class="mark" data-title="Дата">1976</span> году США широко отметили 200-летие независимости.
+        На выборах победил демократ Джимми Картер, однако его президентство и внешняя политика оказались малоуспешными.
+        Серьёзным ударом стала <span class="mark" data-title="Событие">Иранская революция 1979 года</span>.
+      </p>
+      <p>
+        На выборах <span class="mark" data-title="Дата">1980</span> года победил республиканец Рональд Рейган.
+        Его экономическая программа получила название <span class="mark" data-title="Термин">«рейганомика»</span>.
+      </p>
+      <p>
+        Рейган сумел преодолеть экономическую депрессию, сократить безработицу, снизить подоходный налог,
+        ускорить экономический рост и обуздать забастовочное движение.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K5.png" alt="Рональд Рейган" title="Рональд Рейган">
+        <div class="caption">Президент США Рональд Рейган</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Внешняя политика США</h2>
+      <p>
+        Став сверхдержавой после Второй мировой войны, США вступили в «холодную войну» с СССР,
+        параллельно вели войны в Корее, Вьетнаме и других регионах Азии.
+      </p>
+      <p>
+        Война во Вьетнаме прекратилась в <span class="mark" data-title="Дата">1973</span> году.
+        В <span class="mark" data-title="Даты">1975–1976</span> годах страна объединилась в единое государство,
+        что означало поражение США в Юго-Восточной Азии.
+      </p>
+      <p>
+        Завершение «холодной войны» в конце 1980-х — начале 1990-х годов, снижение опасности ядерной войны,
+        распад СССР и социалистического содружества, объединение Германии существенно повлияли на политику США.
+      </p>
+      <p>
+        США стали единственным общепризнанным мировым лидером, что привело к идее возможности создания однополярного миропорядка.
+      </p>
+
+      <div class="image-container fade-in">
+        <img src="./img/K6.png" alt="Внешняя политика США" title="Внешняя политика США">
+        <div class="caption">«Холодная война» и войны в Азии</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Таймлайн</h2>
+
+      <div class="mini-timeline" aria-label="Мини-таймлайн ключевых событий">
+        <div class="tl-row">
+          <div class="tl-year">1940-е</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Рост США:</strong> удвоение производственных мощностей; экспорт ×5; ВНП ×2.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1952</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Эйзенхауэр:</strong> победа республиканцев, курс с усилением роли государства.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1960</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Кеннеди:</strong> «Новые рубежи», расширение социальной помощи.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1963</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>22.11:</strong> убийство Кеннеди в Далласе.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1968</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>04.04:</strong> убийство Мартина Лютера Кинга в Мемфисе.</div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-year">1980-е</div>
+          <div class="tl-dot" aria-hidden="true"></div>
+          <div class="tl-text"><strong>Рейган:</strong> «рейганомика», рост экономики и снижение безработицы.</div>
+        </div>
+        <div class="tl-note">Коротко: экономика → президенты → гражданские права → внешняя политика.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Popover для выделенных предложений -->
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Важно</span>
+      <span class="t-badge" id="tpBadge">Контроль</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведи на выделенное предложение — подсказка появится. На телефоне: тап.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        &copy; 2026 Leader IT Образовательный контент с поддержкой ИИ — США: появление нового лидера
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+
+      const FIXED_DESC = "Эти события встретятся в контрольном тестировании, будьте внимательны.";
+
+      let hideTimer = null;
+      let lockedByTap = false;
+
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 120) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+
+      function showFor(el){
+        if (!el) return;
+        tpTitle.textContent = el.getAttribute('data-title') || "Важно";
+        tpBadge.textContent = "Контроль";
+        tpDesc.textContent  = FIXED_DESC;
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          if (!pop.classList.contains('show')) pop.style.display = 'none';
+        }, 140);
+      }
+
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!lockedByTap) hide();
+        }, 120);
+      }
+
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          lockedByTap = false;
+          clearTimeout(hideTimer);
+          showFor(el);
+        });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) {
+            lockedByTap = false;
+            hide();
+          } else {
+            lockedByTap = true;
+            showFor(t);
+          }
+        } else {
+          lockedByTap = false;
+          hide();
+        }
+      }, {passive:true});
+
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape'){ lockedByTap = false; hide(); }
+      });
+    })();
+  </script>
+</body>
+</html>
